@@ -1,0 +1,36 @@
+# =====================================================================
+# Netlify build configuration for the PWS Website (Next.js App Router).
+#
+# Uses the official @netlify/plugin-nextjs runtime, which maps Next.js
+# Server Components, Route Handlers (API routes), Server Actions, the
+# proxy.ts convention (Next.js 16's replacement for middleware.ts),
+# and next/image optimization onto Netlify Functions / Edge Functions
+# automatically — no manual serverless-function wiring needed, and
+# nothing here is Vercel-specific.
+# =====================================================================
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# ---------------------------------------------------------------------
+# Node version pinned to match local development / CI.
+# ---------------------------------------------------------------------
+[build.environment]
+  NODE_VERSION = "22"
+
+# ---------------------------------------------------------------------
+# No manual redirects/rewrites are required: the Next.js plugin
+# generates the correct routing (including /admin/*, /api/*, dynamic
+# [slug] routes, and the proxy.ts request interceptor) automatically
+# at build time. Adding custom redirects here would conflict with
+# that generated routing, so none are declared.
+# ---------------------------------------------------------------------
+
+# Security headers are already set application-wide in next.config.ts
+# (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy,
+# Permissions-Policy, HSTS) and are preserved as-is by the Next.js
+# runtime on Netlify, so they are not duplicated here.
